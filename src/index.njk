@@ -1,0 +1,44 @@
+---
+layout: base.njk
+permalink: /index.html
+nav: home
+---
+<section class="hero" aria-labelledby="hey">
+  <h1 id="hey">Hey, I'm DZ 👋🏻</h1>
+  <p>Welcome to my digital garden. I came into tech through 12 years in operations, and now I work on systems, automation and AI while I learn to build full-stack.</p>
+  <p class="muted">Nothing here is ever really finished. Some notes are just seeds, some are still growing, and some have grown into full posts.</p>
+</section>
+
+<section class="block" aria-labelledby="in-garden">
+  <h2 id="in-garden" class="label">what's in the garden</h2>
+  <div class="stage-cards">
+    {%- for key, st in stages %}
+    <a class="stage-card" href="/blog/index.html?stage={{ key }}">
+      <span class="stage-card-top">
+        <span aria-hidden="true" class="stage-card-emoji">{{ st.emoji }}</span>
+        <span class="stage-card-count">{{ collections.posts | countStage(key) }}</span>
+      </span>
+      <span class="stage-card-label">{{ st.plural }}</span>
+      <span class="stage-card-desc">{{ st.desc }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="block" aria-labelledby="fresh">
+  <h2 id="fresh" class="label">recently tended</h2>
+  <ul class="note-list">
+    {%- for post in collections.posts | head(3) %}
+    {%- set st = post.data.stage | stage %}
+    <li>
+      <a class="note-row" href="{{ post.url }}">
+        <span class="note-stage" aria-label="{{ st.label }}">{{ st.emoji }}</span>
+        <span class="note-title">{{ post.data.title }}</span>
+        <span class="note-date">{{ post.date | shortDate }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<a class="cta" href="/blog/index.html">enter the garden →</a>

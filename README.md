@@ -1,46 +1,44 @@
+# 🌱 Dev Roots
 
-# 🌱 Welcome to Dev Roots
+DZ's digital garden — [thedevroots.com](https://thedevroots.com).
 
-**Hello, I’m DZ! 👋🏻**
+Notes start as seeds and grow over time. Every post has a growth stage:
+🌱 seedling (first thoughts) · 🌿 growing (still changing) · 🌳 evergreen (fully grown).
 
-This repository hosts the source code for Dev Roots, my personal website and blog where I document my journey as an aspiring full-stack developer. This project is more than just code — it’s a reflection of growth, persistence, and a love for building from the ground up.
+## How it's built
 
-## ✨ About Dev Roots
+- [Eleventy](https://www.11ty.dev/) turns Markdown posts into a static site.
+- Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages.
+- No frameworks, no tracking cookies. One stylesheet (`src/styles/main.css`) and one small script (`src/scripts/site.js`).
 
-Dev Roots is where creativity meets code. It’s a blend of: </br>
-**•	*“Developer”* :** Representing my journey in programming. </br>
-**•	*“Roots”* :** Symbolizing the foundations I’m growing to thrive in this field.
+## Writing a new post
 
-This blog is built entirely with HTML and CSS for now, as a way to consolidate my skills and celebrate every small win along the way. As I learn and grow, I’ll enhance it with new features, technologies, and languages.
+1. Copy `templates/new-post.md` into `src/blog/<year>-posts/` (e.g. `src/blog/2026-posts/my-new-post.md`).
+2. Fill in the frontmatter at the top: title, date, category, stage, description, intro and permalink.
+3. Write the post in Markdown below the `---`.
+4. Commit and push to `main`. The site updates in a minute or two.
 
-## 🎯 Goals of This Project
+To change a post's stage later, just edit `stage:` and push.
 
-**•	Document de Journey :** Share my experiences, lessons, and progress as I learn and grow as developer.</br>
-**•	Learn by Doing:** Practive web development fundamentals by building this site from scratch.</br>
-**•	Inspire and Connect :** Encourage other on their journeys and create a space for collaboration and inspiration.</br>
+## Running it locally
 
+```bash
+npm install
+npm start        # preview at http://localhost:8080
+npm run build    # build into _site/
+```
 
-## 🛠️ Built With
+## Folders
 
-**•	HTML :** To structure the website.</br>
-**•	CSS :** To brinf it to life with design and styling.</br>
-
-
-## 🚀 Features
-**•	Blog :** Regular posts about my journey, challenges, and tips for fellow learners.</br>
-**•	Minimalist Design :** A clean and approachable aesthetic that reflects my foces on simplicity and growth.</br>
-
-
-## 📖 What You’ll Find in This Repo
-**•	Source Code :** The HTML and CSS files that power the site.</br>
-**•	Assets :** Images, icons, and design elements.</br>
-**•	Documentation :** Insights into how the site was built, along with plans for future updates.</br>
-
-
-## 🤝 How You Can Contribute
-
-Your feedback and ideas mean the world to me! If you have tips, suggestions, or constructive feedback, I’d love to hear from you. Sharing your perspective helps me learn, improve, and make this project even better.
-
-Feel free to reach out via email or send me a message on GitHub. Let’s grow together!
-
-**Thank you for stopping by! Let’s make this journey an adventure. 🌱**
+```
+src/
+  _data/site.js        site settings (title, contact form endpoint, analytics token)
+  _includes/           page layouts (base.njk, post.njk)
+  blog/2025-posts/     posts from 2025
+  blog/2026-posts/     posts from 2026
+  blog/index.njk       the garden (all posts, with filters)
+  index.njk            home
+  about.njk, contact.njk, 404.njk
+  styles/, scripts/, images/
+templates/new-post.md  starting point for new posts
+```

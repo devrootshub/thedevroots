@@ -1,0 +1,53 @@
+---
+layout: base.njk
+permalink: /blog/index.html
+title: The garden
+description: Every note DZ has planted in the Dev Roots garden — seedlings, growing notes and evergreen posts.
+nav: garden
+---
+<h1 class="page-title">The garden</h1>
+<p class="muted lead">Every note I've planted, newest first.</p>
+
+<div class="filters" data-filters>
+  <div class="chips" role="group" aria-label="Filter by growth stage">
+    <button type="button" class="chip" data-stage="all" aria-pressed="true">all <span class="chip-count" data-count="all">{{ collections.posts.length }}</span></button>
+    {%- for key, st in stages %}
+    <button type="button" class="chip" data-stage="{{ key }}" aria-pressed="false">{{ st.emoji }} {{ st.plural }} <span class="chip-count" data-count="{{ key }}">{{ collections.posts | countStage(key) }}</span></button>
+    {%- endfor %}
+  </div>
+  <span class="filters-divider" aria-hidden="true"></span>
+  <div class="topic-menu" data-topic-menu>
+    <button type="button" class="chip chip-dashed" data-topic-toggle aria-expanded="false" aria-haspopup="true">
+      <span data-topic-label>topic</span> <span aria-hidden="true" class="muted">▾</span>
+    </button>
+    <button type="button" class="chip-clear" data-topic-clear aria-label="Clear topic filter" hidden>×</button>
+    <div class="topic-pop" role="menu" data-topic-pop hidden>
+      {%- for t in collections.posts | topics %}
+      <button type="button" role="menuitemradio" aria-checked="false" data-topic="{{ t.name | topicSlug }}">#{{ t.name | topicSlug }} <span class="muted">{{ t.count }}</span></button>
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+
+<p class="empty muted" data-empty hidden>Nothing growing here yet 🌱</p>
+
+{%- for group in collections.posts | groupByYear %}
+<section class="year" data-year>
+  <h2 class="label">{{ group.year }}</h2>
+  <ul class="note-list">
+    {%- for post in group.posts %}
+    {%- set st = post.data.stage | stage %}
+    <li data-stage="{{ post.data.stage }}" data-topic="{{ post.data.category | topicSlug }}">
+      <a class="note-row" href="{{ post.url }}">
+        <span class="note-stage" aria-label="{{ st.label }}">{{ st.emoji }}</span>
+        <span class="note-main">
+          <span class="note-title">{{ post.data.title }}</span>
+          <span class="note-topic">#{{ post.data.category | topicSlug }}</span>
+        </span>
+        <span class="note-date">{{ post.date | shortDate }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}

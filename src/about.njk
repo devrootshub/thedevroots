@@ -1,0 +1,43 @@
+---
+layout: base.njk
+permalink: /about.html
+title: About
+description: Who DZ is — from 12 years in operations to systems, automation, AI and full-stack development.
+nav: about
+---
+<h1 class="page-title">Hello, I'm DZ 👋🏻</h1>
+<div class="prose">
+  <p>I didn't start in a computer science class. I started in operations: 12 years of planning, SQL queries, SAP, dashboards and scripts written to make the day run smoother. Over time, the part that energised me most was building the tools, not just using them.</p>
+  <p>In 2026 I left to work remotely on systems, automation and AI. Today I run a small team of AI agents on a Mac mini, tinker with a Raspberry Pi server and keep learning full-stack development.</p>
+  <p>Outside of code I love photography and UI design. To me, design and development tell the same story from two sides.</p>
+</div>
+
+<section class="block" aria-labelledby="facts">
+  <h2 id="facts" class="label">in short</h2>
+  <dl class="facts">
+    <div><dt>background</dt><dd>12 years in operations</dd></div>
+    <div><dt>focus</dt><dd>systems · automation · AI</dd></div>
+    <div><dt>learning</dt><dd>full-stack development</dd></div>
+    <div><dt>stack</dt><dd>SQL · Next.js · Supabase · Apps Script</dd></div>
+    <div><dt>also</dt><dd>photography, UI design</dd></div>
+  </dl>
+</section>
+
+<section class="block" aria-labelledby="why">
+  <h2 id="why" class="label">why a garden?</h2>
+  <p>Dev Roots is “dev” plus “roots”: solid foundations first, then growth. I write the way I learn — in pieces that get better over time — so every note shows how grown it is.</p>
+  <div class="stage-cards">
+    {%- for key, st in stages %}
+    <a class="stage-card" href="/blog/index.html?stage={{ key }}">
+      <span class="stage-card-top">
+        <span aria-hidden="true" class="stage-card-emoji">{{ st.emoji }}</span>
+        <span class="stage-card-count">{{ collections.posts | countStage(key) }}</span>
+      </span>
+      <span class="stage-card-label">{{ st.plural }}</span>
+      <span class="stage-card-desc">{{ st.desc }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+<p class="closing">On a similar path? <a class="link" href="/contact.html">Say hi</a> — I'd love to hear your story too 🌱</p>

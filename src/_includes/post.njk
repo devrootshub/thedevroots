@@ -1,0 +1,58 @@
+---
+layout: base.njk
+nav: garden
+mainClass: main-post
+---
+{%- set st = stage | stage %}
+{%- set older = collections.posts | getNextCollectionItem(page) %}
+{%- set newer = collections.posts | getPreviousCollectionItem(page) %}
+<article class="post">
+  <div class="meta">
+    <span><span aria-hidden="true">{{ st.emoji }}</span> {{ st.label }}</span>
+    <a href="/blog/index.html?topic={{ category | topicSlug }}" class="accent">#{{ category | topicSlug }}</a>
+    <span>planted {{ page.date | longDate }}</span>
+    <span>{{ content | readingTime }} min read</span>
+  </div>
+  <h1 class="post-title">{{ title }}</h1>
+  {%- if intro %}
+  <div class="post-intro">{{ intro | renderMd | safe }}</div>
+  {%- endif %}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+
+<aside class="stage-note" aria-label="About this note">
+  <span aria-hidden="true" class="stage-note-emoji">{{ st.emoji }}</span>
+  <p>
+    {%- if stage == "seedling" %}
+    <strong>This note is a seedling.</strong> <span class="muted">It's an early thought — I may come back and grow it.</span>
+    {%- elif stage == "growing" %}
+    <strong>This note is still growing.</strong> <span class="muted">I'll keep adding to it as I learn more.</span>
+    {%- else %}
+    <strong>This note is evergreen.</strong> <span class="muted">It's fully grown — I don't expect to change it much, though gardens are never quite finished.</span>
+    {%- endif %}
+  </p>
+</aside>
+
+<nav class="post-nav" aria-label="Keep wandering">
+  {%- if older %}
+  <a href="{{ older.url }}">
+    <span class="mono-label">← previous note</span>
+    <span>{{ (older.data.stage | stage).emoji }} {{ older.data.title }}</span>
+  </a>
+  {%- else %}
+  <span></span>
+  {%- endif %}
+  {%- if newer %}
+  <a href="{{ newer.url }}" class="right">
+    <span class="mono-label">next note →</span>
+    <span>{{ (newer.data.stage | stage).emoji }} {{ newer.data.title }}</span>
+  </a>
+  {%- else %}
+  <a href="/blog/index.html" class="right">
+    <span class="mono-label">back to</span>
+    <span>the garden →</span>
+  </a>
+  {%- endif %}
+</nav>
